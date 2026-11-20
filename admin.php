@@ -118,16 +118,47 @@ if (
 // #endregion
 
 // #region PARAMÈTRES DE L'ADMIN
-$technologies_disponibles = [
-        "Python",
-        "Java",
-        "C",
-        "SQL",
-        "PHP",
-        "HTML",
-        "CSS",
-        "JavaScript"
-];
+require_once 'src/gestionnaires/GestionnaireTechnologies.php';
+$gestionnaireTechnologies = new GestionnaireTechnologies(__DIR__ . '/data/technologies.json');
+$technologies_disponibles = $gestionnaireTechnologies->getToutes();
+
+if (!isset($_SESSION['jeton_technologies'])) {
+    $_SESSION['jeton_technologies'] = bin2hex(random_bytes(32));
+}
+
+// Ces requêtes ne soumettent pas le formulaire du projet en cours.
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    && in_array($_POST['action'] ?? '', ['ajouter_technologie', 'supprimer_technologie'], true)) {
+    header('Content-Type: application/json; charset=utf-8');
+    $jeton = $_POST['jeton'] ?? '';
+    if (!is_string($jeton) || !hash_equals($_SESSION['jeton_technologies'], $jeton)) {
+        http_response_code(403);
+        echo json_encode(['succes' => false, 'message' => 'Session invalide. Rechargez la page.']);
+        exit;
+    }
+    try {
+        $nom = $_POST['nom'] ?? '';
+        if (!is_string($nom)) {
+            throw new InvalidArgumentException('Nom de technologie invalide.');
+        }
+        if ($_POST['action'] === 'ajouter_technologie') {
+            $gestionnaireTechnologies->ajouter($nom);
+            $message = 'Technologie ajoutée à la liste disponible.';
+        } else {
+            $gestionnaireTechnologies->supprimer($nom, $gestionnaire->getTous());
+            $message = 'Technologie supprimée de la liste disponible.';
+        }
+        echo json_encode(['succes' => true, 'message' => $message, 'technologies' => $gestionnaireTechnologies->getToutes()]);
+    } catch (InvalidArgumentException $exception) {
+        http_response_code(400);
+        echo json_encode(['succes' => false, 'message' => $exception->getMessage()]);
+    } catch (Throwable $exception) {
+        error_log($exception->getMessage());
+        http_response_code(500);
+        echo json_encode(['succes' => false, 'message' => 'Impossible d’enregistrer les technologies. Réessayez.']);
+    }
+    exit;
+}
 
 $extensions_images = ["jpg", "jpeg", "png", "gif", "webp"];
 // #endregion
@@ -321,18 +352,33 @@ include 'templates/layout/header.php';
                 </div>
 
                 <!-- TECHNOLOGIES -->
-                <div class="champ">
-                    <p class="label-technologies">Technologies utilisées</p>
+                <div class="champ" id="gestion-technologies" data-jeton="<?= htmlspecialchars($_SESSION['jeton_technologies'], ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="entete-technologies">
+                        <p class="label-technologies">Technologies utilisées</p>
+                        <button type="button" class="bouton-technologie" id="ouvrir-ajout-technologie" aria-expanded="false" aria-controls="ajout-technologie">+ Ajouter une technologie</button>
+                    </div>
                     <div class="cases-technologies">
                         <?php foreach ($technologies_disponibles as $techno): ?>
-                            <label class="case-technologie">
-                                <input type="checkbox" name="technologies[]" value="<?php echo htmlspecialchars($techno); ?>" <?php echo in_array($techno, $technologiesProjet) ? "checked" : ""; ?>>
-                                <span><?php echo htmlspecialchars($techno); ?></span>
-                            </label>
+                            <div class="technologie-item">
+                                <label class="case-technologie">
+                                    <input type="checkbox" name="technologies[]" value="<?= htmlspecialchars($techno, ENT_QUOTES, 'UTF-8') ?>" <?= in_array($techno, $technologiesProjet, true) ? 'checked' : '' ?>>
+                                    <span><?= htmlspecialchars($techno, ENT_QUOTES, 'UTF-8') ?></span>
+                                </label>
+                                <button type="button" class="supprimer-technologie" data-nom="<?= htmlspecialchars($techno, ENT_QUOTES, 'UTF-8') ?>" aria-label="Supprimer <?= htmlspecialchars($techno, ENT_QUOTES, 'UTF-8') ?> de la liste disponible">×</button>
+                            </div>
                         <?php endforeach; ?>
                     </div>
+                    <div id="ajout-technologie" hidden>
+                        <label for="nouvelle-technologie">Nouvelle technologie</label>
+                        <div class="saisie-technologie">
+                            <input type="text" id="nouvelle-technologie" maxlength="60" placeholder="Ex. : Docker">
+                            <button type="button" class="bouton-technologie" id="valider-ajout-technologie">Ajouter</button>
+                            <button type="button" class="bouton-technologie" id="annuler-ajout-technologie">Annuler</button>
+                        </div>
+                        <p class="aide-technologies">Les technologies ajoutées seront disponibles pour tous les projets.</p>
+                    </div>
+                    <p id="message-technologies" role="status" aria-live="polite"></p>
                 </div>
-
                 <!-- GITHUB -->
                 <div class="champ">
                     <label for="gitlab">Lien GitHub</label>
@@ -424,6 +470,7 @@ include 'templates/layout/header.php';
     <!-- #region MODALE ET SCRIPTS -->
 <?php afficherConfirmation(); ?>
     <script src="assets/js/pages/administration.js"></script>
+    <script src="assets/js/pages/technologies-admin.js"></script>
     <script src="assets/js/composants/carrousel.js"></script>
     <script src="assets/js/composants/favoris-projets.js"></script>
     <script src="assets/js/composants/favoris-avis.js"></script>

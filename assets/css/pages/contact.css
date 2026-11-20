@@ -162,3 +162,10 @@
 }
 
 /* #endregion */
+
+/* Retour d’envoi et champ antispam du formulaire de contact. */
+.contact-antispam { display:none; }
+.contact-succes,.contact-erreurs { padding:14px; margin-bottom:20px; border:1px solid var(--bordure); border-radius:6px; }
+.contact-succes { border-left:3px solid var(--accent); }
+.contact-erreurs { border-left:3px solid #e05252; }
+.contact-erreurs p + p { margin-top:8px; }

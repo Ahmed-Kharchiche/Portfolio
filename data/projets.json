@@ -15,38 +15,34 @@
     },
     {
         "id": "projet_6ac0cf7f0abc0",
-        "titre": "Application de r\u00e9servation h\u00f4teli\u00e8re",
+        "titre": "Kharchiche Konsolidated",
         "description": "D\u00e9veloppement d\u2019une application permettant de g\u00e9rer des r\u00e9servations de chambres d\u2019h\u00f4tel. Le projet comprend la gestion des utilisateurs, des r\u00e9servations, des paiements, de l\u2019historique et des services suppl\u00e9mentaires. L\u2019application utilise Java et JavaFX avec une base de donn\u00e9es locale.",
         "technologies": [
             "Java",
-            "PHP",
-            "HTML",
-            "CSS",
-            "JavaScript"
+            "JavaFX",
+            "FXML",
+            "SQLite",
+            "JDBC",
+            "Maven",
+            "OpenPDF"
         ],
-        "gitlab": "https:\/\/github.com\/Ahmed-Kharchiche\/Portfolio",
+        "gitlab": "https:\/\/github.com\/Ahmed-Kharchiche\/kharchiche-konsolidated",
         "images": [
-            "assets\/images\/projets\/t\u00e9l\u00e9chargement.jpg",
-            "assets\/images\/projets\/rs6 automne.jpg"
+            "assets\/images\/projets\/kharchiche-konsolidated\/hotel.jpg",
+            "assets\/images\/projets\/kharchiche-konsolidated\/chambrevip.jpg"
         ],
-        "dateCreation": "2026-09-12"
+        "dateCreation": "2026-09-12",
+        "template": "kharchiche-konsolidated"
     },
     {
         "id": "projet_6ac0cfaaf3a1b",
-        "titre": "Portfolio personnel",
-        "description": "D\u00e9veloppement d\u2019une application permettant de g\u00e9rer des r\u00e9servations de chambres d\u2019h\u00f4tel. Le projet comprend la gestion des utilisateurs, des r\u00e9servations, des paiements, de l\u2019historique et des services suppl\u00e9mentaires. L\u2019application utilise Java et JavaFX avec une base de donn\u00e9es locale.",
-        "technologies": [
-            "Java",
-            "PHP",
-            "HTML",
-            "CSS",
-            "JavaScript"
-        ],
+        "titre": "Portfolio Web Personnel",
+        "description": "Portfolio personnel en PHP, HTML, CSS et JavaScript : parcours, catalogue de projets, administration, avis modérés et contact SMTP. Cette étude détaille son architecture JSON, ses expériences interactives et les contributions documentées avec IA.",
+        "technologies": ["PHP", "HTML", "CSS", "JavaScript", "Three.js", "GSAP", "PHPMailer"],
         "gitlab": "https:\/\/github.com\/Ahmed-Kharchiche\/Portfolio",
-        "images": [
-            "assets\/images\/projets\/Snapshot_1.PNG"
-        ],
-        "dateCreation": "2026-09-26"
+        "images": ["assets/images/projets/portfolio-web/couverture.svg"],
+        "dateCreation": "2026-09-26",
+        "template": "portfolio-web"
     },
     {
         "id": "projet_6ac2733002b81",
@@ -59,20 +55,20 @@
         "images": [
             "assets\/images\/projets\/AUDI.jpg"
         ],
-        "dateCreation": "2026-10-04"
+        "dateCreation": "2026-10-04",
+        "template": "standard"
     },
     {
         "id": "projet_6ac2735605887",
         "titre": "Test Java 2",
         "description": "test",
-        "technologies": [
-            "Java"
-        ],
+        "technologies": [],
         "gitlab": "",
         "images": [
             "assets\/images\/projets\/rs6 automne.jpg"
         ],
-        "dateCreation": "2026-10-04"
+        "dateCreation": "2026-10-04",
+        "template": "standard"
     },
     {
         "id": "projet_6ac39608edc4c",
@@ -87,14 +83,19 @@
         "images": [
             "assets\/images\/projets\/chambresimplee.jpg"
         ],
-        "dateCreation": "2026-10-05"
+        "dateCreation": "2026-10-05",
+        "template": "standard"
     },
     {
         "id": "projet_6acb63d1d1a7e",
         "titre": "Emotion AI",
-        "description": "Emotion AI est un projet de classification des émotions exprimées dans des textes français, développé en Python. Le modèle documenté associe une représentation TF-IDF à un classificateur LinearSVC (SVM linéaire), avec 20 catégories émotionnelles.\r\n\r\nLe projet met en pratique le traitement automatique du langage naturel (NLP), l’apprentissage supervisé et l’évaluation de classifications textuelles. Les résultats sont des estimations liées au texte et aux données d’apprentissage, et non une mesure certaine de l’état émotionnel d’une personne. LinearSVC ne fournit pas directement de probabilités calibrées. L’expérience immersive présente des démonstrations illustratives, sans inférence connectée.",
+        "description": "Emotion AI est un projet de classification des \u00e9motions exprim\u00e9es dans des textes fran\u00e7ais, d\u00e9velopp\u00e9 en Python. Le mod\u00e8le document\u00e9 associe une repr\u00e9sentation TF-IDF \u00e0 un classificateur LinearSVC (SVM lin\u00e9aire), avec 20 cat\u00e9gories \u00e9motionnelles.\r\n\r\nLe projet met en pratique le traitement automatique du langage naturel (NLP), l\u2019apprentissage supervis\u00e9 et l\u2019\u00e9valuation de classifications textuelles. Les r\u00e9sultats sont des estimations li\u00e9es au texte et aux donn\u00e9es d\u2019apprentissage, et non une mesure certaine de l\u2019\u00e9tat \u00e9motionnel d\u2019une personne. LinearSVC ne fournit pas directement de probabilit\u00e9s calibr\u00e9es. L\u2019exp\u00e9rience immersive pr\u00e9sente des d\u00e9monstrations illustratives, sans inf\u00e9rence connect\u00e9e.",
         "technologies": [
-            "Python"
+            "Python",
+            "scikit-learn",
+            "pandas",
+            "joblib",
+            "NumPy"
         ],
         "gitlab": "",
         "images": [

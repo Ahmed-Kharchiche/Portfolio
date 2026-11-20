@@ -365,3 +365,23 @@
 }
 
 /* #endregion */
+
+/* Gestion de la liste commune des technologies */
+.entete-technologies { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.technologie-item { display:flex; align-items:stretch; border:2px solid transparent; box-shadow:inset 0 0 0 1px var(--texte); border-radius:6px; max-width:100%; }
+.technologie-item .case-technologie { border:0; border-radius:5px 0 0 5px; overflow-wrap:anywhere; min-width:0; }
+.technologie-item:has(input:checked) { border-color:var(--accent); box-shadow:none; }
+.technologie-item .case-technologie:has(input:checked) { border:0; }
+.supprimer-technologie { border:0; border-left:1px solid var(--bordure); background:transparent; color:#e05252; font-size:22px; padding:4px 10px; cursor:pointer; border-radius:0 5px 5px 0; }
+.supprimer-technologie:hover { background:var(--fond); }
+.bouton-technologie { border:1px solid var(--texte); border-radius:6px; padding:9px 12px; background:var(--fond); color:var(--texte); cursor:pointer; }
+.bouton-technologie:disabled { opacity:.6; cursor:wait; }
+.technologie-item:has(input:focus-visible),.bouton-technologie:focus-visible,.supprimer-technologie:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+#ajout-technologie { padding:16px; border:1px solid var(--bordure); border-radius:8px; }
+#ajout-technologie[hidden] { display:none; }
+.saisie-technologie { display:flex; gap:10px; margin-top:10px; }
+.saisie-technologie input { flex:1; min-width:0; }
+.aide-technologies,#message-technologies { font-size:13px; color:var(--texte-secondaire); }
+.aide-technologies { margin-top:10px; }
+#message-technologies.message-erreur { color:#e05252; }
+@media(max-width:600px) { .saisie-technologie { flex-wrap:wrap; }.saisie-technologie input { flex-basis:100%; } }

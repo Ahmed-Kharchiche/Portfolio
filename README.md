@@ -10,12 +10,12 @@ La présentation Emotion AI utilise GSAP et ScrollTrigger **3.13.0**, fournis lo
 
 - Accueil avec projets et avis favoris sélectionnés dans l'administration.
 - Catalogue de projets avec tri, filtres par technologie et carrousels d'images.
-- Présentation immersive des projets et présentations dédiées `standard` / `emotion-ai`.
+- Présentation immersive des projets et présentations `standard`, `emotion-ai`, `kharchiche-konsolidated` et `portfolio-web`.
 - Dépôt d'avis, notation et publication après validation dans l'administration.
-- Administration des projets, des images, des favoris et des avis.
+- Administration des projets, des images, des favoris et des avis ; catalogue de technologies modifiable avec confirmation et blocage des suppressions si un projet les utilise.
 - Connexion administrateur par mot de passe, avec limitation des tentatives par adresse IP.
 - Thème clair/sombre et animations JavaScript.
-- Page de contact utilisant un formulaire `mailto:` : l'envoi passe par le logiciel de messagerie du visiteur.
+- Formulaire de contact traité par PHP et envoyé par PHPMailer via SMTP IONOS, sans ouvrir la messagerie du visiteur. Validation serveur, jeton de session, champ antispam et délai entre les envois.
 
 ## Prérequis
 
@@ -77,9 +77,10 @@ Le serveur PHP intégré est destiné au développement local et ne lit pas les 
 ├── detail-projet.php            # Présentation immersive d'un projet
 ├── standard.php                 # Présentation standard d'un projet
 ├── emotion-ai.php               # Présentation dédiée à Emotion AI
-├── core.php                     # Autre scène de présentation des projets
+├── kharchiche-konsolidated.php   # Application hôtelière et téléchargements
+├── portfolio-web.php             # Étude du portfolio et contributions humain/IA
 ├── apropos.php                  # Parcours et compétences
-├── contact.php                  # Coordonnées et formulaire mailto
+├── contact.php                  # Coordonnées et formulaire SMTP
 ├── avis.php                     # Consultation et dépôt d'avis
 ├── login.php / logout.php       # Connexion et déconnexion
 ├── admin.php                    # Gestion des projets et des avis
@@ -152,9 +153,9 @@ Le processus PHP doit pouvoir écrire dans `data/` et dans `assets/images/projet
 
 Les chemins d'images enregistrés dans `data/projets.json` sont relatifs à la racine du site et commencent par `assets/images/projets/`. Un déplacement d'image doit aussi être reporté dans les données qui la référencent.
 
-Le bouton de téléchargement de l'accueil attend **`assets/cv/CV_Ahmed_Kharchiche.pdf`**. Ce fichier n'est pas fourni actuellement : l'ajouter à cet emplacement pour activer le téléchargement.
+Le bouton de téléchargement de l'accueil attend **`assets/cv/CV_Ahmed_Kharchiche.pdf`**. Ce fichier est présent dans le dossier de travail au moment de cette mise à jour ; veiller à le conserver au déploiement.
 
-La page de confidentialité référence `assets/css/pages/confidentialite.css`, une feuille déjà absente avant le rangement. Elle utilise les styles communs, mais sa feuille dédiée reste à fournir.
+La page de confidentialité dispose désormais de `assets/css/pages/confidentialite.css`. Elle décrit notamment le contact SMTP, les avis, les sessions et les préférences de thème.
 
 ## Faire évoluer le portfolio
 
@@ -168,6 +169,8 @@ Les présentations existantes sont accessibles avec l'identifiant d'un projet :
 detail-projet.php?id=IDENTIFIANT
 standard.php?id=IDENTIFIANT
 emotion-ai.php?id=IDENTIFIANT
+kharchiche-konsolidated.php?id=IDENTIFIANT
+portfolio-web.php?id=IDENTIFIANT
 ```
 
 La liste des présentations autorisées est définie dans `src/modeles/Projet.php` (`Projet::TEMPLATES`). Ajouter une présentation implique de prévoir sa page PHP, ses ressources dans `assets/css/projets/` et `assets/js/projets/`, puis son entrée dans cette liste. Le changement de présentation s'appuie sur le nom de cette page PHP.
@@ -183,3 +186,62 @@ Pour les inclusions PHP, utiliser `__DIR__` afin de construire un chemin depuis 
 ### Vérifier une modification
 
 Contrôler la syntaxe des fichiers PHP modifiés avec `php -l chemin/du/fichier.php`, puis lancer le serveur local. Vérifier les pages concernées ainsi que les onglets Console et Réseau du navigateur, en particulier après un déplacement de CSS, de script ou d'image. Pour une modification de l'administration, contrôler aussi la sauvegarde des données et les fichiers téléversés sur une copie locale des données.
+
+## Évolutions et attribution des contributions
+
+Cette section complète le README initial à partir du code actuel et des précisions
+fournies par Ahmed pendant les échanges de développement. Le README initial
+ne contenait pas de répartition détaillée du travail et ne constitue pas, à lui
+seul, une preuve de l’auteur de chaque fichier.
+
+### Travail personnel et assistance IA
+
+- Ahmed définit les besoins, fournit les informations personnelles et les ressources,
+  précise les parcours attendus et demande les évolutions. Les échanges documentent
+  ses retours sur le formulaire de contact, les liens, les confirmations, les tailles
+  des technologies et les groupes de compétences de la page À propos.
+- Selon sa déclaration, les pages classiques et la base du portfolio sont
+  principalement son travail. L’attribution exhaustive de leurs lignes, de leur
+  design initial et des décisions d’architecture anciennes n’est pas documentée.
+- Le mode immersif, la présentation web Emotion AI, la page Kharchiche Konsolidated
+  et la nouvelle page de présentation du portfolio font partie des réalisations
+  principalement développées avec l’IA. Cela concerne les présentations web, pas
+  une attribution automatique des applications ou modèles présentés.
+- D’autres contributions importantes de l’IA sont documentées : traitement SMTP
+  du formulaire de contact, gestion des technologies dans l’administration,
+  réécriture de la politique de confidentialité et corrections ciblées de styles.
+- La collaboration passe par les besoins exprimés, les propositions, les retours,
+  les corrections et les tests possibles. Aucun pourcentage humain/IA n’est établi.
+- Le rôle précis dans chaque opération de déploiement n’est pas documenté.
+  Aucun déploiement autonome ni pipeline CI/CD n’est confirmé par cette livraison.
+- Ahmed annonce une future page Held–Karp réalisée avec l’IA ; elle n’est pas
+  incluse ni présentée comme déjà livrée dans cette mission.
+
+### État actuel et sources complémentaires
+
+- `docs/audit-final-emotion-ai.md` documente un audit au 8 novembre 2026.
+  Le mode immersif partagé utilise Three.js ; le parcours autonome Emotion AI
+  utilise WebGL2 natif avec GSAP / ScrollTrigger. Les moteurs sont distincts.
+- `docs/kharchiche-konsolidated.md` décrit l’intégration de sa page spéciale et
+  des quatre installateurs réels.
+- `docs/portfolio-web.md` décrit la nouvelle étude du portfolio et ses vérifications.
+- `data/technologies.json` conserve le catalogue administrable ;
+  `src/gestionnaires/GestionnaireTechnologies.php` gère ses modifications.
+- `src/services/contact.php` valide et prépare les e-mails. Les destinataires et
+  identifiants restent dans la configuration privée existante.
+- `data/portfolio-web/contenu.php` rassemble les contenus publics de cette étude.
+
+### Limites et perspectives vérifiables
+
+Les captures réelles de la nouvelle galerie restent à fournir. Le navigateur de
+contrôle était indisponible pendant cette livraison. Les réceptions SMTP, le
+rendu sur appareils physiques et les accès aux dépendances distantes doivent être
+vérifiés sur l’hébergement cible. Les rapports d’audit antérieurs ne remplacent
+pas une nouvelle validation complète.
+
+Le catalogue des filtres de `projets.php` reste fixe, contrairement au catalogue
+administrable. Les jetons CSRF couvrent le contact et les actions de technologies,
+mais pas encore toutes les actions de projets et d’avis. Le délai antispam du
+contact est lié à la session. Le stockage JSON ne fournit pas de transaction
+multi-fichiers. Ce sont des pistes d’amélioration, sans développement inclus dans
+la mission de présentation. Aucune feuille de route multilingue n’est documentée.

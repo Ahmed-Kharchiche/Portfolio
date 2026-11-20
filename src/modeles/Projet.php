@@ -17,6 +17,8 @@ class Projet
     public const TEMPLATES = [
         "standard" => "Standard",
         "emotion-ai" => "Emotion AI",
+        "kharchiche-konsolidated" => "Kharchiche Konsolidated",
+        "portfolio-web" => "Portfolio Web Personnel",
     ];
 
     private ?string $id;

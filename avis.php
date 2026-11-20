@@ -180,6 +180,7 @@ $moyenneAvis = count($avisPublies) > 0
         <?php endif; ?>
 
         <form method="POST">
+                <p class="mention-confidentialite">Les informations demandées sont nécessaires pour recueillir votre avis. Après modération, votre nom ou pseudonyme, votre note, votre commentaire et la date seront publics. Vous pouvez utiliser un pseudonyme et demander le retrait de votre avis. Consultez la <a href="confidentialite.php#avis">politique de confidentialité</a>.</p>
 
             <div class="champ">
                 <label for="nom">Nom</label>

@@ -1,4 +1,48 @@
 <?php
+session_start();
+require_once __DIR__ . '/src/services/contact.php';
+
+if (!isset($_SESSION['jeton_contact'])) {
+    $_SESSION['jeton_contact'] = bin2hex(random_bytes(32));
+}
+$champs = ['nom' => '', 'email' => '', 'sujet' => '', 'message' => ''];
+$erreurs = [];
+$messageEnvoye = $_SESSION['contact_envoye'] ?? false;
+unset($_SESSION['contact_envoye']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    foreach ($champs as $nom => $valeur) {
+        $champs[$nom] = is_string($_POST[$nom] ?? null) ? trim($_POST[$nom]) : '';
+    }
+    $jeton = $_POST['jeton_contact'] ?? '';
+    if (!is_string($jeton) || !hash_equals($_SESSION['jeton_contact'], $jeton)) {
+        $erreurs[] = 'Le formulaire a expiré. Veuillez réessayer.';
+    }
+    $erreurs = array_merge($erreurs, validerMessageContact($champs));
+    if (($_POST['site_web'] ?? '') !== '') {
+        $erreurs[] = 'Le message n’a pas pu être envoyé.';
+    }
+    if (time() - ($_SESSION['dernier_essai_contact'] ?? 0) < 60) {
+        $erreurs[] = 'Veuillez patienter une minute avant un nouvel envoi.';
+    }
+    if ($erreurs === []) {
+        $_SESSION['dernier_essai_contact'] = time();
+        try {
+            $config = require __DIR__ . '/config/secrets.php';
+            $mail = preparerMailContact($config, $champs);
+            $mail->send();
+            $_SESSION['contact_envoye'] = true;
+            $_SESSION['jeton_contact'] = bin2hex(random_bytes(32));
+            header('Location: contact.php#formulaire-contact', true, 303);
+            exit;
+        } catch (Throwable $exception) {
+            error_log('Erreur envoi formulaire contact : ' . $exception->getMessage());
+            $erreurs[] = 'L’envoi est indisponible pour le moment. Votre message est conservé ci-dessous ; veuillez réessayer plus tard.';
+        }
+    }
+}
+$e = static fn(string $valeur): string => htmlspecialchars($valeur, ENT_QUOTES, 'UTF-8');
+
 // #region CONFIGURATION DE LA PAGE
 $titre_page = "Contact";
 $page_css = "pages/contact.css";
@@ -58,18 +102,33 @@ include 'templates/layout/header.php';
             <!-- #endregion -->
 
             <!-- #region FORMULAIRE -->
-            <div class="formulaire-contact">
+            <div class="formulaire-contact" id="formulaire-contact">
 
                 <h2>Envoyer un message</h2>
 
-                <form action="mailto:kharchiche.ahmed@gmail.com" method="post" enctype="text/plain">
+                <?php if ($messageEnvoye): ?>
+                    <p class="contact-succes" role="status">Votre message a bien été envoyé. Merci de m’avoir contacté !</p>
+                <?php endif; ?>
+                <?php if ($erreurs !== []): ?>
+                    <div class="contact-erreurs" role="alert">
+                        <?php foreach ($erreurs as $erreur): ?>
+                            <p><?= $e($erreur) ?></p>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+                <form action="contact.php#formulaire-contact" method="post">
+                    <input type="hidden" name="jeton_contact" value="<?= $e($_SESSION['jeton_contact']) ?>">
+                    <div class="contact-antispam" aria-hidden="true">
+                        <label for="site_web">Laissez ce champ vide</label>
+                        <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+                    </div>
 
                     <div class="champ">
                         <label for="nom">Nom</label>
                         <input
                             type="text"
                             id="nom"
-                            name="Nom"
+                            name="nom" value="<?= $e($champs['nom']) ?>"
                             placeholder="Votre nom"
                             required
                         >
@@ -80,7 +139,7 @@ include 'templates/layout/header.php';
                         <input
                             type="email"
                             id="email"
-                            name="Email"
+                            name="email" value="<?= $e($champs['email']) ?>"
                             placeholder="votre@email.com"
                             required
                         >
@@ -91,7 +150,7 @@ include 'templates/layout/header.php';
                         <input
                             type="text"
                             id="sujet"
-                            name="Sujet"
+                            name="sujet" value="<?= $e($champs['sujet']) ?>"
                             placeholder="Sujet du message"
                             required
                         >
@@ -101,13 +160,14 @@ include 'templates/layout/header.php';
                         <label for="message">Message</label>
                         <textarea
                             id="message"
-                            name="Message"
+                            name="message"
                             rows="6"
                             placeholder="Votre message..."
                             required
-                        ></textarea>
+                        ><?= $e($champs['message']) ?></textarea>
                     </div>
 
+                    <p class="mention-confidentialite">Votre nom, votre adresse e-mail et votre message sont transmis à Ahmed Kharchiche pour traiter votre demande. Tous les champs sont obligatoires. Pour en savoir plus sur leur conservation et vos droits, consultez la <a href="confidentialite.php#contact">politique de confidentialité</a>.</p>
                     <button type="submit">Envoyer le message</button>
 
                 </form>

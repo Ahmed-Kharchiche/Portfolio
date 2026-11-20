@@ -2,11 +2,11 @@
 
 // ↑ AUGMENTER = va plus loin à chaque coup de molette
 // ↓ DIMINUER = va moins loin
-const vitesseScroll = 0.55;
+const vitesseScroll = 0.95;
 
 // ↑ AUGMENTER = s'arrête plus rapidement
 // ↓ DIMINUER = continue plus longtemps
-const fluiditeScroll = 0.035;
+const fluiditeScroll = 0.050;
 // #endregion
 
 
