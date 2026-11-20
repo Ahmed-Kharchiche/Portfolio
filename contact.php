@@ -88,7 +88,7 @@ include 'templates/layout/header.php';
 
                 <div class="contact-bloc">
                     <h2>LinkedIn</h2>
-                    <a href="#" target="_blank">
+                    <a href="https://www.linkedin.com/in/ahmed-kharchiche/" target="_blank">
                         Mon profil LinkedIn
                     </a>
                 </div>

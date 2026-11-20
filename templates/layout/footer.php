@@ -3,7 +3,7 @@
     <p>Ahmed Kharchiche - Étudiant en BUT Informatique</p>
     <p>
         <a href="https://github.com/Ahmed-Kharchiche" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-        <a href="https://linkedin.com/in/tonprofil">LinkedIn</a> ·
+        <a href="https://linkedin.com/in/ahmed-kharchiche" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="mailto:kharchiche.ahmed@gmail.com">Email</a> ·
         <a href="confidentialite.php">Politique de confidentialité</a>
     </p>
