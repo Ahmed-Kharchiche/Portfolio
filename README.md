@@ -64,6 +64,8 @@ Sur l'installation locale de démonstration, le mot de passe administrateur est 
 
 Les notifications de connexion et de nouvel avis utilisent actuellement le serveur **`smtp.ionos.fr`**, le port **587** et **STARTTLS**, définis dans `login.php` et `avis.php`. Les identifiants SMTP doivent correspondre à ce service. Une erreur de notification est journalisée par PHP et ne bloque pas la connexion ou l'enregistrement de l'avis.
 
+Par défaut, le projet utilise le serveur SMTP d'IONOS. Il est également possible d'utiliser Gmail, Outlook ou tout autre fournisseur SMTP en adaptant les paramètres de connexion dans `login.php` et `avis.php`, ainsi que les identifiants dans `config/secrets.php`. Pour la configuration SMTP, consultez la documentation officielle ou un tutoriel correspondant à votre fournisseur de messagerie.
+
 `config/secrets.php` est ignoré par Git et ne doit pas être ajouté au dépôt. Le fichier `config/.htaccess` en interdit l'accès HTTP sous Apache lorsque les règles `.htaccess` sont activées.
 
 Lancer le serveur de développement depuis la racine :
