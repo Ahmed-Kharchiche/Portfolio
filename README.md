@@ -33,8 +33,6 @@ Il n'y a pas d'installation npm ni de compilation des ressources à effectuer.
 
 Le dépôt démarre avec un catalogue de projets et d’avis vide. Les pages spéciales sont conservées et restent consultables même avant l’ajout de projets depuis l’administration.
 
-Le dépôt démarre avec un catalogue de projets et d’avis vide. Les pages spéciales sont conservées et restent consultables même avant l’ajout de projets depuis l’administration.
-
 Depuis la racine du projet :
 
 ```sh
@@ -129,23 +127,6 @@ Le serveur PHP intégré est destiné au développement local et ne lit pas les 
 
 Les pages accessibles au visiteur restent à la racine pour conserver leurs URL et les liens existants. `src/` contient les classes PHP, `templates/` les éléments d'affichage partagés et `assets/` les ressources chargées par le navigateur. Les fichiers de `vendor/` se gèrent avec Composer.
 
-### Repères après le rangement
-
-| Ancien emplacement | Nouvel emplacement |
-| --- | --- |
-| `includes/Projet.php`, `includes/Avis.php` | `src/modeles/` |
-| `includes/Gestionnaire*.php` | `src/gestionnaires/` |
-| `includes/header.php`, `includes/footer.php` | `templates/layout/` |
-| `includes/affichage_*.php`, `includes/bouton_haut.php`, `includes/confirm/confirmation.php` | `templates/composants/` (noms avec tirets) |
-| `includes/templates/immersif.php` | `templates/projets/immersif.php` |
-| `css/` | `assets/css/`, réparti par rôle |
-| `js/` | `assets/js/`, réparti par rôle |
-| `includes/confirm/confirmation.css` et `.js` | `assets/css/composants/` et `assets/js/composants/` |
-| `images/` | `assets/images/`, réparti entre interface et projets |
-| `sons/`, `cv/` | `assets/sons/`, `assets/cv/` |
-
-Les noms des scripts JavaScript utilisent des minuscules et des tirets, par exemple `accueil.js`, `projets-tri.js` et `liste-deroulante.js`.
-
 ## Données et fichiers locaux
 
 | Fichier | Rôle |
@@ -197,35 +178,30 @@ Contrôler la syntaxe des fichiers PHP modifiés avec `php -l chemin/du/fichier.
 
 La page « À propos » utilise `assets/css/pages/apropos.css` et `assets/js/pages/apropos.js`. Ses interactions sont réalisées en JavaScript natif : les éléments `details` gèrent les contenus dépliables et les onglets affichent les compétences de la catégorie choisie. Pour les modifier, mettre à jour le balisage de `apropos.php` et les catégories correspondantes dans `apropos.js`.
 
-## Évolutions et attribution des contributions
+## Démarche de développement et utilisation de l'IA
 
-Cette section complète le README initial à partir du code actuel et des précisions
-fournies par Ahmed pendant les échanges de développement. Le README initial
-ne contenait pas de répartition détaillée du travail et ne constitue pas, à lui
-seul, une preuve de l’auteur de chaque fichier.
+Ce portfolio a été développé progressivement dans le cadre de mon apprentissage personnel du développement web et logiciel.
 
-### Travail personnel et assistance IA
+### Contributions personnelles
 
-- Ahmed définit les besoins, fournit les informations personnelles et les ressources,
-  précise les parcours attendus et demande les évolutions. Les échanges documentent
-  ses retours sur le formulaire de contact, les liens, les confirmations, les tailles
-  des technologies et les groupes de compétences de la page À propos.
-- Selon sa déclaration, les pages classiques et la base du portfolio sont
-  principalement son travail. L’attribution exhaustive de leurs lignes, de leur
-  design initial et des décisions d’architecture anciennes n’est pas documentée.
-- Le mode immersif, la présentation web Emotion AI, la page Kharchiche Konsolidated
-  et la nouvelle page de présentation du portfolio font partie des réalisations
-  principalement développées avec l’IA. Cela concerne les présentations web, pas
-  une attribution automatique des applications ou modèles présentés.
-- D’autres contributions importantes de l’IA sont documentées : traitement SMTP
-  du formulaire de contact, gestion des technologies dans l’administration,
-  réécriture de la politique de confidentialité et corrections ciblées de styles.
-- La collaboration passe par les besoins exprimés, les propositions, les retours,
-  les corrections et les tests possibles. Aucun pourcentage humain/IA n’est établi.
-- Le rôle précis dans chaque opération de déploiement n’est pas documenté.
-  Aucun déploiement autonome ni pipeline CI/CD n’est confirmé par cette livraison.
-- Ahmed annonce une future page Held–Karp réalisée avec l’IA ; elle n’est pas
-  incluse ni présentée comme déjà livrée dans cette mission.
+- Développement de la structure initiale du portfolio et de ses pages classiques.
+- Définition des besoins, des fonctionnalités et des parcours utilisateurs.
+- Choix de la direction visuelle et de l'organisation des contenus.
+- Intégration, personnalisation, correction et validation des fonctionnalités.
+
+### Développement assisté par l'intelligence artificielle
+
+L'intelligence artificielle a principalement accompagné le développement des éléments suivants :
+
+- Système de présentation immersive des projets.
+- Présentation interactive du projet Emotion AI.
+- Page de présentation de Kharchiche Konsolidated.
+- Page de présentation du portfolio web.
+- Traitement SMTP du formulaire de contact.
+- Gestion du catalogue de technologies dans l'administration.
+- Amélioration de l'interface et de la politique de confidentialité.
+
+L'utilisation de l'IA s'inscrit dans une démarche d'apprentissage, d'expérimentation et d'amélioration continue. Elle me permet d'explorer de nouvelles solutions techniques, de comprendre leur fonctionnement et de les adapter aux besoins du projet.
 
 ### État actuel et sources complémentaires
 
