@@ -62,10 +62,6 @@ $pagesAvecBoutonHaut = [
 
 $pageActuelle = basename($_SERVER['PHP_SELF']);
 
-if ($pageActuelle === 'index.php') {
-    include __DIR__ . '/../composants/bouton-haut.php';
-}
-
 if (in_array($pageActuelle, $pagesAvecBoutonHaut, true)) {
     include __DIR__ . '/../composants/bouton-haut.php';
 }
