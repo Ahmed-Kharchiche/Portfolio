@@ -2,6 +2,8 @@
 
 Portfolio personnel réalisé en PHP, HTML, CSS et JavaScript. Il présente les projets, les compétences et le parcours d'Ahmed Kharchiche, avec un espace d'administration pour gérer les projets et modérer les avis.
 
+**Portfolio en ligne : [ahmed-kharchiche.com](https://ahmed-kharchiche.com/)**
+
 Les données sont conservées dans des fichiers JSON : aucune base de données n'est nécessaire. Composer installe PHPMailer, utilisé pour les notifications par e-mail. Les animations utilisent notamment Three.js, chargé depuis un CDN.
 
 La présentation Emotion AI utilise GSAP et ScrollTrigger **3.13.0**, fournis localement dans `assets/js/vendor/` avec un repli CDN. Son développement et ses tests sont décrits dans [la note de livraison de la scène 2](docs/emotion-ai-scene2.md).
@@ -217,17 +219,13 @@ L'utilisation de l'IA s'inscrit dans une démarche d'apprentissage, d'expérimen
   identifiants restent dans la configuration privée existante.
 - `data/portfolio-web/contenu.php` rassemble les contenus publics de cette étude.
 
-### Limites et perspectives vérifiables
+## Perspectives d'amélioration
 
-Les captures réelles de la nouvelle galerie restent à fournir. Le navigateur de
-contrôle était indisponible pendant cette livraison. Les réceptions SMTP, le
-rendu sur appareils physiques et les accès aux dépendances distantes doivent être
-vérifiés sur l’hébergement cible. Les rapports d’audit antérieurs ne remplacent
-pas une nouvelle validation complète.
+Le portfolio s'inscrit dans une démarche d'amélioration continue. Plusieurs évolutions techniques sont envisagées afin de renforcer sa sécurité, sa maintenabilité et son évolutivité :
 
-Le catalogue des filtres de `projets.php` reste fixe, contrairement au catalogue
-administrable. Les jetons CSRF couvrent le contact et les actions de technologies,
-mais pas encore toutes les actions de projets et d’avis. Le délai antispam du
-contact est lié à la session. Le stockage JSON ne fournit pas de transaction
-multi-fichiers. Ce sont des pistes d’amélioration, sans développement inclus dans
-la mission de présentation. Aucune feuille de route multilingue n’est documentée.
+- Dynamisation des filtres de projets à partir du catalogue de technologies administrable.
+- Généralisation de la protection CSRF à l'ensemble des actions d'administration.
+- Renforcement du système de protection antispam, actuellement lié à la session.
+- Évolution vers un système de stockage transactionnel des données.
+- Approfondissement des tests de compatibilité sur différents appareils et navigateurs.
+- Validation des notifications SMTP et du chargement des dépendances distantes en environnement de production.
