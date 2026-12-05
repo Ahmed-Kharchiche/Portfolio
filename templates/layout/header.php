@@ -62,6 +62,10 @@ $pagesAvecBoutonHaut = [
 
 $pageActuelle = basename($_SERVER['PHP_SELF']);
 
+if ($pageActuelle === 'index.php') {
+    include __DIR__ . '/../composants/bouton-haut.php';
+}
+
 if (in_array($pageActuelle, $pagesAvecBoutonHaut, true)) {
     include __DIR__ . '/../composants/bouton-haut.php';
 }
@@ -69,6 +73,6 @@ if (in_array($pageActuelle, $pagesAvecBoutonHaut, true)) {
 ?>
 
 <!-- #region SCRIPT -->
-<script src="assets/js/commun/theme.js"></script>
+<script src="assets/js/commun/theme.js" defer></script>
 
 <!-- #endregion -->

@@ -106,6 +106,7 @@ include 'templates/layout/header.php';
                                 src="<?= htmlspecialchars($image, ENT_QUOTES, 'UTF-8') ?>"
                                 alt="<?= htmlspecialchars($titre, ENT_QUOTES, 'UTF-8') ?> — image <?= $index + 1 ?>"
                                 loading="lazy"
+                                decoding="async"
                         >
                     </figure>
                 <?php endforeach; ?>

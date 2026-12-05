@@ -15,6 +15,7 @@ La présentation Emotion AI utilise GSAP et ScrollTrigger **3.13.0**, fournis lo
 - Administration des projets, des images, des favoris et des avis ; catalogue de technologies modifiable avec confirmation et blocage des suppressions si un projet les utilise.
 - Connexion administrateur par mot de passe, avec limitation des tentatives par adresse IP.
 - Thème clair/sombre et animations JavaScript.
+- Page « À propos » avec sommaire de navigation, formation repliable, compétences par onglets et qualités extensibles.
 - Formulaire de contact traité par PHP et envoyé par PHPMailer via SMTP IONOS, sans ouvrir la messagerie du visiteur. Validation serveur, jeton de session, champ antispam et délai entre les envois.
 
 ## Prérequis
@@ -22,12 +23,17 @@ La présentation Emotion AI utilise GSAP et ScrollTrigger **3.13.0**, fournis lo
 - **PHP 8.0 minimum**, notamment pour les propriétés promues et l'opérateur `?->` employés dans le code.
 - Extensions PHP **mbstring**, **session**, **json**, **ctype**, **filter** et **hash**. `mbstring` est nécessaire pour l'affichage des descriptions de projets.
 - Extension **openssl** pour les notifications SMTP avec STARTTLS.
+- Accès en écriture PHP aux dossiers `data/` et `assets/images/projets/` pour utiliser les fonctions d'administration.
 - **Composer** pour installer les dépendances à partir de `composer.lock`.
 - Navigateur récent avec prise en charge des modules JavaScript ; WebGL pour les scènes 3D. Un accès Internet est nécessaire au chargement des bibliothèques servies par CDN.
 
 Il n'y a pas d'installation npm ni de compilation des ressources à effectuer.
 
 ## Installation locale
+
+Le dépôt démarre avec un catalogue de projets et d’avis vide. Les pages spéciales sont conservées et restent consultables même avant l’ajout de projets depuis l’administration.
+
+Le dépôt démarre avec un catalogue de projets et d’avis vide. Les pages spéciales sont conservées et restent consultables même avant l’ajout de projets depuis l’administration.
 
 Depuis la racine du projet :
 
@@ -54,6 +60,8 @@ Le mot de passe administrateur est stocké sous forme de hash. Pour en générer
 php -r "echo password_hash('REMPLACER_PAR_VOTRE_MOT_DE_PASSE', PASSWORD_DEFAULT), PHP_EOL;"
 ```
 
+Sur l'installation locale de démonstration, le mot de passe administrateur est `admin`. Pour toute mise en ligne, remplacez-le par un mot de passe personnel et mettez à jour son hash dans `config/secrets.php`.
+
 Les notifications de connexion et de nouvel avis utilisent actuellement le serveur **`smtp.ionos.fr`**, le port **587** et **STARTTLS**, définis dans `login.php` et `avis.php`. Les identifiants SMTP doivent correspondre à ce service. Une erreur de notification est journalisée par PHP et ne bloque pas la connexion ou l'enregistrement de l'avis.
 
 `config/secrets.php` est ignoré par Git et ne doit pas être ajouté au dépôt. Le fichier `config/.htaccess` en interdit l'accès HTTP sous Apache lorsque les règles `.htaccess` sont activées.
@@ -79,7 +87,7 @@ Le serveur PHP intégré est destiné au développement local et ne lit pas les 
 ├── emotion-ai.php               # Présentation dédiée à Emotion AI
 ├── kharchiche-konsolidated.php   # Application hôtelière et téléchargements
 ├── portfolio-web.php             # Étude du portfolio et contributions humain/IA
-├── apropos.php                  # Parcours et compétences
+├── apropos.php                  # Présentation, parcours, compétences et objectifs
 ├── contact.php                  # Coordonnées et formulaire SMTP
 ├── avis.php                     # Consultation et dépôt d'avis
 ├── login.php / logout.php       # Connexion et déconnexion
@@ -102,7 +110,7 @@ Le serveur PHP intégré est destiné au développement local et ne lit pas les 
 │   ├── js/
 │   │   ├── commun/             # Comportements partagés
 │   │   ├── composants/         # Interactions des composants
-│   │   ├── pages/              # Scripts propres aux pages
+│   │   ├── pages/              # Scripts propres aux pages, dont les onglets À propos
 │   │   ├── projets/            # Scripts des présentations de projets
 │   │   └── vendor/             # Distributions GSAP et ScrollTrigger
 │   ├── images/
@@ -112,7 +120,6 @@ Le serveur PHP intégré est destiné au développement local et ne lit pas les 
 │   └── cv/                     # CV à fournir
 ├── config/                     # Configuration privée et règle Apache
 ├── data/                       # Données JSON
-├── demos/                      # Démonstrations autonomes, dont reseau.html
 ├── vendor/                     # Dépendances gérées par Composer
 ├── composer.json / composer.lock
 └── sitemap.xml
@@ -133,7 +140,6 @@ Les pages accessibles au visiteur restent à la racine pour conserver leurs URL 
 | `js/` | `assets/js/`, réparti par rôle |
 | `includes/confirm/confirmation.css` et `.js` | `assets/css/composants/` et `assets/js/composants/` |
 | `images/` | `assets/images/`, réparti entre interface et projets |
-| `images/reseau.html` | `demos/reseau.html` |
 | `sons/`, `cv/` | `assets/sons/`, `assets/cv/` |
 
 Les noms des scripts JavaScript utilisent des minuscules et des tirets, par exemple `accueil.js`, `projets-tri.js` et `liste-deroulante.js`.
@@ -186,6 +192,8 @@ Pour les inclusions PHP, utiliser `__DIR__` afin de construire un chemin depuis 
 ### Vérifier une modification
 
 Contrôler la syntaxe des fichiers PHP modifiés avec `php -l chemin/du/fichier.php`, puis lancer le serveur local. Vérifier les pages concernées ainsi que les onglets Console et Réseau du navigateur, en particulier après un déplacement de CSS, de script ou d'image. Pour une modification de l'administration, contrôler aussi la sauvegarde des données et les fichiers téléversés sur une copie locale des données.
+
+La page « À propos » utilise `assets/css/pages/apropos.css` et `assets/js/pages/apropos.js`. Ses interactions sont réalisées en JavaScript natif : les éléments `details` gèrent les contenus dépliables et les onglets affichent les compétences de la catégorie choisie. Pour les modifier, mettre à jour le balisage de `apropos.php` et les catégories correspondantes dans `apropos.js`.
 
 ## Évolutions et attribution des contributions
 

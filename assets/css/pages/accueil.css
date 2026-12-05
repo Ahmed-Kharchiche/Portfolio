@@ -1,5 +1,5 @@
-
 /* #region HERO */
+
 .hero {
     text-align: center;
     padding: 50px 30px;
@@ -16,6 +16,7 @@
     color: var(--texte);
     letter-spacing: -1px;
     margin-bottom: 12px;
+    transform: translateY(50px);
 }
 
 #presentation {
@@ -28,9 +29,8 @@
     text-transform: uppercase;
     text-shadow: 0 0 40px var(--ombre-texte),
     0 0 25px var(--ombre-texte);
+    transform: translateY(50px);
 }
-
-
 
 .bouton {
     display: inline-block;
@@ -44,7 +44,6 @@
 .bouton:hover {
     background-color: var(--accent-hover);
 }
-
 
 .bouton-secondaire {
     background-color: var(--fond);
@@ -61,10 +60,12 @@
 .hero-boutons {
     opacity: 1;
 }
+
 /* #endregion */
 
 
 /* #region ZONE 3D */
+
 .zone {
     width: 100%;
     height: 500px;
@@ -76,10 +77,12 @@ canvas {
     left: 0;
     z-index: -1;
 }
+
 /* #endregion */
 
 
 /* #region TECHNOLOGIES */
+
 .technos {
     margin-top: 70px;
     margin-bottom: 70px;
@@ -96,6 +99,7 @@ canvas {
     background-color: var(--technologie);
     padding: 5px 12px;
 }
+
 /* #endregion */
 
 
@@ -126,6 +130,7 @@ canvas {
 
 
 /* #region CARROUSEL 3D */
+
 .carousel-conteneur {
     display: flex;
     flex-direction: column;
@@ -188,10 +193,13 @@ canvas {
     object-fit: cover;
     object-position: center;
 }
+
 /* #endregion */
 /* #endregion */
 
+
 /* #region APERÇU DES AVIS */
+
 .appercu-avis {
     display: flex;
     flex-direction: column;
@@ -205,38 +213,265 @@ canvas {
     flex-wrap: wrap;
     margin-bottom: 10px;
 }
-/* #endregion */
 
+/* #endregion */
 
 
 /* #region RESPONSIVE */
 
 /* Tablettes et petits ordinateurs */
+
 @media (max-width: 1024px) {
-    .hero { padding: 40px 24px; }
-    #presentation { font-size: 20px; }
-    .zone { height: 420px; }
-    .carousel-3d, .carte-3d { width: 380px; height: 300px; }
-    .carousel-3d { margin: 50px auto; }
+
+    .hero {
+        padding: 40px 24px;
+    }
+
+    #presentation {
+        font-size: 20px;
+    }
+
+    .zone {
+        height: 420px;
+    }
+
+    .carousel-3d,
+    .carte-3d {
+        width: 380px;
+        height: 300px;
+    }
+
+    .carousel-3d {
+        margin: 50px auto;
+    }
 }
 
+
 /* Mobiles */
+
 @media (max-width: 600px) {
-    .hero { padding: 35px 0; }
-    #presentation { font-size: 16px; letter-spacing: 1px; }
-    .hero-boutons { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
-    .bouton { width: 100%; max-width: 240px; margin: 0; text-align: center; }
-    .zone { height: 350px; }
-    .technos { margin-top: 40px; margin-bottom: 40px; }
-    .technos ul { justify-content: center; gap: 8px; }
-    .technos li { padding: 5px 10px; }
-    .apercu-projets { padding: 16px 8px; }
-    .projects-title { text-align: center; width: 100%; }
-    .carousel-3d, .carte-3d { width: 280px; height: 220px; }
-    .carousel-3d { margin: 35px auto; }
-    .carte-3d h3 { font-size: 16px; }
-    .carte-3d p { font-size: 14px; line-height: 1.5; }
-    .carousel-astuce { width: 100%; padding: 0 15px; text-align: center; font-size: 12px; line-height: 1.4; }
+
+    .hero {
+        padding: 120px 0 35px;
+    }
+
+    #presentation {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .hero-boutons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .bouton {
+        width: 100%;
+        max-width: 240px;
+        margin: 0;
+        text-align: center;
+    }
+
+    .zone {
+        height: 350px;
+    }
+
+    .technos {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .technos ul {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .technos li {
+        padding: 5px 10px;
+    }
+
+    .apercu-projets {
+        padding: 16px 8px;
+    }
+
+    .projects-title {
+        text-align: center;
+        width: 100%;
+    }
+
+    .carousel-3d,
+    .carte-3d {
+        width: 280px;
+        height: 220px;
+    }
+
+    .carousel-3d {
+        margin: 35px auto;
+    }
+
+    .carte-3d h3 {
+        font-size: 16px;
+    }
+
+    .carte-3d p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .carousel-astuce {
+        width: 100%;
+        padding: 0 15px;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+}
+
+/* #endregion */
+
+
+/* #region LIEN CODE ACCUEIL */
+
+/* Lien vers le dépôt du portfolio, uniquement sur l'accueil */
+
+.lien-code-accueil {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 1000;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 62px;
+    padding: 10px 20px 10px 16px;
+
+    color: var(--texte);
+    background: var(--fond);
+    border: 2px solid var(--texte);
+    border-radius: 0;
+    box-shadow: 6px 6px 0 var(--accent);
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    transition: transform 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.lien-code-accueil:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--accent);
+}
+
+.lien-code-accueil img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.separateur-lien-code {
+    width: 1px;
+    height: 30px;
+    background: var(--bordure);
+    font-size: 0;
+}
+
+.icone-lien-externe {
+    width: 30px !important;
+    height: 30px;
+    margin-left: 4px;
+    transition: transform 0.2s ease;
+}
+
+.lien-code-accueil:hover .icone-lien-externe {
+    transform: translateX(4px);
+}
+
+.lien-code-accueil:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* Le bouton garde son apparence claire ;
+   --accent suit le thème actif. */
+
+:root:not([data-theme="light"]) .lien-code-accueil,
+[data-theme="dark"] .lien-code-accueil {
+    color: #18181B;
+    background: #F4F4F5;
+    border-color: #18181B;
+    box-shadow: 6px 6px 0 var(--accent);
+}
+
+
+/* Responsive du bouton */
+
+@media (max-width: 600px) {
+
+    .lien-code-accueil {
+        right: 12px;
+        bottom: 12px;
+        min-height: 42px;
+        gap: 7px;
+        padding: 6px 10px 6px 8px;
+        font-size: 10px;
+        letter-spacing: 0.45px;
+        box-shadow: 3px 3px 0 var(--accent);
+    }
+
+    .lien-code-accueil img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .separateur-lien-code {
+        height: 20px;
+    }
+
+    .lien-code-accueil .icone-lien-externe {
+        width: 20px !important;
+        height: 20px;
+        margin-left: 1px;
+    }
+
+    :root:not([data-theme="light"]) .lien-code-accueil,
+    [data-theme="dark"] .lien-code-accueil {
+        box-shadow: 4px 4px 0 var(--accent);
+    }
+}
+
+
+@media (max-width: 380px) {
+
+    .lien-code-accueil {
+        right: 8px;
+        bottom: 8px;
+        min-height: 38px;
+        gap: 5px;
+        padding: 5px 8px;
+        font-size: 9px;
+        letter-spacing: 0.25px;
+    }
+
+    .lien-code-accueil img {
+        width: 16px;
+        height: 16px;
+    }
+
+    .lien-code-accueil .icone-lien-externe {
+        width: 18px !important;
+        height: 18px;
+    }
 }
 
 /* #endregion */

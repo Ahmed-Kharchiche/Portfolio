@@ -21,6 +21,7 @@ $technologies_disponibles = [
         "CSS",
         "JavaScript"
 ];
+$technologies_disponibles = json_decode((string) file_get_contents(__DIR__ . '/data/technologies.json'), true) ?: $technologies_disponibles;
 // #endregion
 
 include 'templates/layout/header.php';

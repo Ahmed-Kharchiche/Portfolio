@@ -17,9 +17,21 @@ const estMobile =
     window.matchMedia("(max-width: 700px)").matches ||
     window.matchMedia("(pointer: coarse)").matches;
 
+let cibleScroll = window.scrollY;
+
+window.defilerVersElement = (element) => {
+    if (!element) return;
+
+    if (estMobile) {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+    }
+
+    cibleScroll = window.scrollY + element.getBoundingClientRect().top;
+};
+
 if (!estMobile) {
 
-    let cibleScroll = window.scrollY;
     let positionScroll = window.scrollY;
 
 
@@ -81,14 +93,7 @@ if (!estMobile) {
 
             e.preventDefault();
 
-            if (estMobile) {
-                cible.scrollIntoView({
-                    behavior: "smooth"
-                });
-                return;
-            }
-
-            cibleScroll = cible.offsetTop;
+            window.defilerVersElement(cible);
         });
     });
     // #endregion

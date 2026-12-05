@@ -20,6 +20,7 @@ $gestionnaireAvis = new GestionnaireAvis(__DIR__ . '/data/avis.json');
 
 $projetsFavoris = $gestionnaireProjets->getProjetsFavoris();
 $avisFavoris = $gestionnaireAvis->getAvisFavoris();
+$lienCodePortfolio = 'https://github.com/Ahmed-Kharchiche/Portfolio';
 
 
 // #endregion
@@ -32,8 +33,8 @@ $avisFavoris = $gestionnaireAvis->getAvisFavoris();
         <p id="presentation"></p>
         <div class="zone">
 
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-            <script src="assets/js/pages/reseau.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+            <script src="assets/js/pages/reseau.js" defer></script>
 
         </div>
 
@@ -78,6 +79,8 @@ $avisFavoris = $gestionnaireAvis->getAvisFavoris();
                             <img
                                     src="<?php echo htmlspecialchars($projet->getPremiereImage()); ?>"
                                     alt="<?php echo htmlspecialchars($projet->getTitre()); ?>"
+                                    loading="lazy"
+                                    decoding="async"
                             >
                         </div>
                     </div>
@@ -88,6 +91,18 @@ $avisFavoris = $gestionnaireAvis->getAvisFavoris();
             <p class="carousel-astuce">Selectionne la carte avec un clic et choisis la avec un double clic</p>
         </div>
     </section>
+    <?php if (!empty($lienCodePortfolio)): ?>
+        <a class="lien-code-accueil"
+           href="<?php echo htmlspecialchars($lienCodePortfolio, ENT_QUOTES, 'UTF-8'); ?>"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Ouvrir le code source du portfolio sur GitHub">
+            <img src="assets/images/interface/github.png" alt="">
+            <span class="separateur-lien-code" aria-hidden="true">|</span>
+            <span>Code source</span>
+            <img class="icone-lien-externe" src="assets/images/interface/fleche-externe.svg" alt="">
+        </a>
+    <?php endif; ?>
     <section class="appercu-avis">
         <h2>Quelques avis</h2>
 
@@ -106,9 +121,9 @@ $avisFavoris = $gestionnaireAvis->getAvisFavoris();
     </section>
     <!-- #endregion -->
     <!-- #region SCRIPTS -->
-    <script src="assets/js/pages/accueil.js"></script>
-    <script src="assets/js/pages/projets-liste.js"></script>
-    <script src="assets/js/pages/presentation.js"></script>
+    <script src="assets/js/pages/accueil.js" defer></script>
+    <script src="assets/js/pages/projets-liste.js" defer></script>
+    <script src="assets/js/pages/presentation.js" defer></script>
     <!-- #endregion -->
 
 

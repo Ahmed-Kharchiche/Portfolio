@@ -6,3 +6,26 @@ data/tentatives_login.json
 /dist/
 /artifacts/
 /node_modules/
+
+# Environnement de développement
+/.idea/
+/.vscode/
+
+# Dépendances Composer
+/vendor/
+
+# Fichiers de distribution
+/dist/
+/assets/downloads/
+
+# Données privées
+/data/tentatives_login.json
+/data/avis.json
+/data/avis_favoris.json
+/data/projets_favoris.json
+
+# Fichiers temporaires
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

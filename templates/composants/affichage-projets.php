@@ -20,7 +20,7 @@ function afficherCarteProjet(Projet $projet, bool $admin = false): void
         <?php if (!empty($images)): ?>
             <div class="carrousel">
                 <?php foreach ($images as $i => $img): ?>
-                    <img class="image-projet<?php echo $i === 0 ? ' active' : ''; ?>" src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($projet->getTitre()); ?>">
+                    <img class="image-projet<?php echo $i === 0 ? ' active' : ''; ?>" src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($projet->getTitre()); ?>" loading="lazy" decoding="async">
                 <?php endforeach; ?>
                 <?php if (count($images) > 1): ?>
                     <button type="button" class="fleche fleche-gauche" aria-label="Image précédente">‹</button>

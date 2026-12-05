@@ -1,0 +1,12 @@
+﻿.page-confidentialite { max-width:950px; margin:0 auto; padding:130px 24px 60px; }
+.page-confidentialite h1 { font-size:clamp(30px,5vw,48px); overflow-wrap:anywhere; }
+.confidentialite-date { margin:20px 0 35px; text-align:center; color:var(--texte-secondaire); }
+.page-confidentialite section { padding:26px; margin-bottom:20px; background:var(--carte); border:1px solid var(--bordure); border-radius:10px; }
+.page-confidentialite h2 { font-size:22px; }
+.page-confidentialite p,.page-confidentialite li { color:var(--texte-secondaire); line-height:1.8; }
+.page-confidentialite p+p { margin-top:14px; }
+.page-confidentialite ul { list-style:disc; padding-left:22px; }
+.page-confidentialite li { margin-bottom:12px; }
+.page-confidentialite a { overflow-wrap:anywhere; text-decoration:underline; }
+.page-confidentialite a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:700px) { .page-confidentialite { padding:210px 16px 40px; }.page-confidentialite section { padding:20px; } }

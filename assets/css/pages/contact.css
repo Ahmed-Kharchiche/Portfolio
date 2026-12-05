@@ -12,6 +12,7 @@
 
 .contact-intro h1 {
     font-size: 60px;
+    transform: translateY(6px);
 }
 
 .contact-intro p {

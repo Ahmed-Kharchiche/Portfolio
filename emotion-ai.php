@@ -12,23 +12,26 @@
 require_once __DIR__ . '/src/modeles/Projet.php';
 require_once __DIR__ . '/src/gestionnaires/GestionnaireProjets.php';
 
-$id = $_GET['id'] ?? null;
-
-if ($id === null || $id === '') {
-    http_response_code(400);
-    exit('Identifiant du projet manquant.');
-}
+$id = $_GET['id'] ?? 'projet_emotion_ai';
 
 $gestionnaire = new GestionnaireProjets(
         __DIR__ . '/data/projets.json'
 );
 
-$projet = $gestionnaire->trouverParId($id);
-
+$projet = is_string($id) ? $gestionnaire->trouverParId($id) : null;
 
 if ($projet === null) {
-    http_response_code(404);
-    exit('Projet introuvable.');
+    $donneesEmotion = json_decode((string) file_get_contents(__DIR__ . '/data/emotion-ai/emotion-ai.json'), true) ?: [];
+    $projet = new Projet(
+        is_string($id) ? $id : 'projet_emotion_ai',
+        'Emotion AI',
+        'Projet de classification des émotions dans des textes français.',
+        $donneesEmotion['technologies_projet'] ?? ['Python', 'scikit-learn', 'pandas', 'NumPy'],
+        '',
+        [],
+        null,
+        'emotion-ai'
+    );
 }
 
 // #endregion
@@ -98,7 +101,7 @@ if ($fil !== null) {
 }
 
 // Liens de la conclusion : code (seulement s'il existe et s'il est en http/https) et projet suivant
-$lienCode = ($projet->aUnLienGitlab() && preg_match('#^https?://#i', $projet->getGitlab()) === 1) ? $projet->getGitlab() : null;
+$lienCode = ($projet->aUnLienGitlab() && preg_match('#^https?://#i', $projet->getGitlab()) === 1) ? $projet->getGitlab() : 'https://github.com/Ahmed-Kharchiche/Emotion-AI';
 $projetSuivant = null;
 if (isset($gestionnaire)) {
     $tous = array_values($gestionnaire->getTous());
@@ -121,7 +124,9 @@ include 'templates/layout/header.php';
 <link rel="stylesheet" href="assets/css/projets/emotion-ai.css">
 <main class="exp ea" id="ea-debut" data-template="emotion-ai" data-experience-autonome>
     <a class="ea-lien-evitement" href="#ea-technique">Aller au contenu technique</a>
-    <a class="ea-retour-immersif" href="detail-projet.php?id=<?= urlencode((string) $projet->getId()) ?>">Vue immersive <span aria-hidden="true">↗</span></a>
+    <?php if ($gestionnaire->trouverParId((string) $projet->getId()) !== null): ?>
+        <a class="ea-retour-immersif" href="detail-projet.php?id=<?= urlencode((string) $projet->getId()) ?>">Vue immersive <span aria-hidden="true">↗</span></a>
+    <?php endif; ?>
 
     <!-- #region SCÈNE 1 : LE SIGNAL -->
     <section class="ea-scene ea-signal" id="ea-signal" aria-labelledby="ea-titre">
@@ -458,7 +463,7 @@ include 'templates/layout/header.php';
                 <div class="ea-ligne-corps">
                     <div class="ea-captures">
                         <?php foreach ($images as $i => $img): ?>
-                            <figure class="ea-capture"><img src="<?= $e($img) ?>" alt="<?= $e($titreProjet) ?> : capture <?= $i + 1 ?>" loading="lazy"></figure>
+<figure class="ea-capture"><img src="<?= $e($img) ?>" alt="<?= $e($titreProjet) ?> : capture <?= $i + 1 ?>" loading="lazy" decoding="async"></figure>
                         <?php endforeach; ?>
                     </div>
                 </div>
@@ -512,7 +517,7 @@ include 'templates/layout/header.php';
         <?php if ($images): ?>
             <h3>Captures du projet</h3>
             <div class="ea-apercu-images">
-                <?php foreach ($images as $i => $image): ?><figure><img src="<?= $e($image) ?>" alt="<?= $e($titreProjet) ?> — capture <?= $i+1 ?>" loading="lazy"><figcaption>Capture <?= $i+1 ?></figcaption></figure><?php endforeach; ?>
+<?php foreach ($images as $i => $image): ?><figure><img src="<?= $e($image) ?>" alt="<?= $e($titreProjet) ?> — capture <?= $i+1 ?>" loading="lazy" decoding="async"><figcaption>Capture <?= $i+1 ?></figcaption></figure><?php endforeach; ?>
             </div>
         <?php endif; ?>
         <?php if ($lienCode !== null): ?><p><a class="ea-btn" href="<?= $e($lienCode) ?>" target="_blank" rel="noopener noreferrer">Voir le code source ↗</a></p><?php endif; ?>
