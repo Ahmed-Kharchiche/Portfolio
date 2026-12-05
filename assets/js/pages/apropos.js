@@ -1,4 +1,5 @@
-// Les catégories et leurs compétences sont gardées dans un seul objet.
+// #region COMPETENCES
+
 const competences = {
     programmation: {
         titre: "Programmation",
@@ -64,21 +65,59 @@ function afficherCompetences(categorie) {
 }
 
 boutonsOnglets.forEach(bouton => {
-    bouton.addEventListener("click", () => afficherCompetences(bouton.dataset.categorie));
+    bouton.addEventListener("click", () => {
+        afficherCompetences(bouton.dataset.categorie);
+    });
 });
 
 afficherCompetences("programmation");
 
-// Le sommaire suit les ancres, même lorsqu'elles sont placées au milieu d'une section.
+// #endregion
+
+
+// #region SOMMAIRE
+
 const liensSommaire = document.querySelectorAll(".sommaire a[href^='#']");
+
 const ancresSommaire = [...liensSommaire]
-    .map(lien => ({ lien, cible: document.querySelector(lien.getAttribute("href")) }))
+    .map(lien => ({
+        lien,
+        cible: document.querySelector(lien.getAttribute("href"))
+    }))
     .filter(item => item.cible);
 
+// Distance entre le haut de l'écran et le titre.
+const decalage = 200;
+
+// Navigation vers les titres.
+ancresSommaire.forEach(({ lien, cible }) => {
+
+    if (lien.getAttribute("href") === "#presentation") return;
+
+    cible.style.scrollMarginTop = decalage + "px";
+
+    lien.addEventListener("click", event => {
+        event.preventDefault();
+
+        cible.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        lien.blur();
+    });
+});
+
+// Sélection automatique pendant le défilement.
 function actualiserSommaire() {
     if (!ancresSommaire.length) return;
 
-    const seuil = Math.min(180, window.innerHeight * 0.3);
+    const margeGlobale = parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop
+    ) || 0;
+
+    const seuil = decalage + margeGlobale + 5;
+
     let active = ancresSommaire[0];
 
     for (const ancre of ancresSommaire) {
@@ -89,14 +128,16 @@ function actualiserSommaire() {
         }
     }
 
-    // En bas de page, la dernière rubrique devient active même si son ancre
-    // ne peut pas atteindre le seuil à cause de la hauteur restante.
     const basPage = window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 2;
-    if (basPage) active = ancresSommaire[ancresSommaire.length - 1];
+
+    if (basPage) {
+        active = ancresSommaire[ancresSommaire.length - 1];
+    }
 
     liensSommaire.forEach(lien => {
         const actif = lien === active.lien;
+
         lien.classList.toggle("actif", actif);
 
         if (actif) {
@@ -109,4 +150,7 @@ function actualiserSommaire() {
 
 window.addEventListener("scroll", actualiserSommaire, { passive: true });
 window.addEventListener("resize", actualiserSommaire);
+
 actualiserSommaire();
+
+// #endregion
