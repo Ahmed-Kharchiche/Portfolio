@@ -117,7 +117,7 @@ Le serveur PHP intégré est destiné au développement local et ne lit pas les 
 │   │   ├── interface/          # Images de l'interface
 │   │   └── projets/            # Images des projets et fichiers téléversés
 │   ├── sons/                   # Ressources audio
-│   └── cv/                     # CV à fournir
+│   └── cv/                     # Curriculum vitae
 ├── config/                     # Configuration privée et règle Apache
 ├── data/                       # Données JSON
 ├── vendor/                     # Dépendances gérées par Composer
@@ -136,15 +136,15 @@ Les pages accessibles au visiteur restent à la racine pour conserver leurs URL 
 | `data/avis.json` | Avis déposés et état de publication |
 | `data/avis_favoris.json` | Avis mis en avant sur l'accueil |
 | `data/emotion-ai/emotion-ai.json` | Contenu et résultats de la présentation Emotion AI |
-| `data/tentatives_login.json` | Suivi local des tentatives de connexion ; présent dans `.gitignore`, mais déjà suivi dans ce dépôt |
+| `data/tentatives_login.json` | Suivi et limitation des tentatives de connexion par adresse IP |
 
 Le processus PHP doit pouvoir écrire dans `data/` et dans `assets/images/projets/` pour enregistrer les modifications, les avis, les tentatives de connexion et les images envoyées depuis l'administration. Sur un hébergement, conserver ces données et les images téléversées lors des mises à jour du site.
 
 Les chemins d'images enregistrés dans `data/projets.json` sont relatifs à la racine du site et commencent par `assets/images/projets/`. Un déplacement d'image doit aussi être reporté dans les données qui la référencent.
 
-Le bouton de téléchargement de l'accueil attend **`assets/cv/CV_Ahmed_Kharchiche.pdf`**. Ce fichier est présent dans le dossier de travail au moment de cette mise à jour ; veiller à le conserver au déploiement.
+Le bouton de téléchargement de l'accueil utilise le fichier **`assets/cv/CV_Ahmed_Kharchiche.pdf`**. Ce fichier doit être conservé lors du déploiement du site.
 
-La page de confidentialité dispose désormais de `assets/css/pages/confidentialite.css`. Elle décrit notamment le contact SMTP, les avis, les sessions et les préférences de thème.
+La page de confidentialité utilise `assets/css/pages/confidentialite.css`. Elle présente les modalités de traitement des données liées au formulaire de contact, aux avis, aux sessions et aux préférences de thème.
 
 ## Faire évoluer le portfolio
 
