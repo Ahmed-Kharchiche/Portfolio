@@ -6,7 +6,7 @@ Portfolio personnel réalisé en PHP, HTML, CSS et JavaScript. Il présente les 
 
 Les données sont conservées dans des fichiers JSON : aucune base de données n'est nécessaire. Composer installe PHPMailer, utilisé pour les notifications par e-mail. Les animations utilisent notamment Three.js, chargé depuis un CDN.
 
-La présentation Emotion AI utilise GSAP et ScrollTrigger **3.13.0**, fournis localement dans `assets/js/vendor/` avec un repli CDN. Son développement et ses tests sont décrits dans [la note de livraison de la scène 2](docs/emotion-ai-scene2.md).
+La présentation Emotion AI utilise GSAP et ScrollTrigger **3.13.0**, fournis localement dans `assets/js/vendor/` avec un repli CDN. Son développement et ses tests sont décrits dans [l’audit final Emotion AI](docs/audit-final-emotion-ai.md).
 
 ## Fonctionnalités
 
